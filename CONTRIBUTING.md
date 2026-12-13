@@ -70,6 +70,10 @@ If collecting can fail for an expected reason, like a daemon not running, return
 - Write commit messages in the imperative ("Add bun source", "Fix lsof parsing for IPv6"), with a body that says why when it isn't obvious.
 - Add a line under "Unreleased" in `CHANGELOG.md` for anything a user would notice.
 
+## Credit
+
+Every merged pull request gets you onto the contributors wall in the README, and your change is credited by name in the changelog and the release notes.
+
 ## Reporting bugs
 
 Open an issue with the command you ran, what you expected, and the output. `wrack sources` and `wrack version` help a lot. Check the output for anything private before pasting it. wrack masks values that look like secrets, but it can't catch everything.
@@ -79,5 +83,5 @@ Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 ## Releasing (maintainers)
 
 1. Move the "Unreleased" notes in `CHANGELOG.md` under a new version heading.
-2. Publish a GitHub release with a tag like `v0.2.0` and the changelog notes.
+2. Publish a GitHub release with a tag like `v0.2.0` and the changelog notes. Click "Generate release notes" too, so new contributors are listed and thanked.
 3. The release workflow builds the binaries and attaches them to that release.

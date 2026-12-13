@@ -4,7 +4,7 @@ All notable changes to wrack are listed here. The format follows [Keep a Changel
 
 ## Unreleased
 
-- Sort TCP port changes numerically in text and JSON reports.
+- Sort TCP port changes numerically in text and JSON reports ([#8](https://github.com/SujalXplores/wrack/pull/8), thanks [@AyushPaul26](https://github.com/AyushPaul26)).
 
 ## 0.1.0 (2026-12-13)
 

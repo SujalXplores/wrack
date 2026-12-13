@@ -22,6 +22,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-watches">What it watches</a> ·
   <a href="#faq">FAQ</a> ·
+  <a href="#contributors">Contributors</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -200,6 +201,14 @@ Not yet. wrack supports macOS and Linux. WSL counts as Linux.
 
 On a beach, the wrack line is where the tide leaves its seaweed and junk. An agent session is the tide.
 </details>
+
+## Contributors
+
+Thanks to everyone who has helped build wrack. Your avatar joins this wall automatically when your first pull request is merged.
+
+<a href="https://github.com/SujalXplores/wrack/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=SujalXplores/wrack" alt="People who have contributed to wrack">
+</a>
 
 ## Contributing
 
