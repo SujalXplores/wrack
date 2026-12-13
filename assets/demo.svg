@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="738" viewBox="0 0 900 738" role="img" aria-label="Terminal demo: wrack run reports what an agent session installed and changed, then wrack revert undoes it">
+<title>wrack demo</title>
+<defs>
+  <linearGradient id="dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111A2E"/><stop offset="1" stop-color="#0A1020"/></linearGradient>
+</defs>
+<rect width="900" height="738" rx="16" fill="url(#dbg)"/>
+<rect x="0.75" y="0.75" width="898.5" height="736.5" rx="15.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+<path d="M0 16 a16 16 0 0 1 16 -16 H884 a16 16 0 0 1 16 16 V40 H0 Z" fill="#FFFFFF" fill-opacity="0.04"/>
+<line x1="0" y1="40" x2="900" y2="40" stroke="#FFFFFF" stroke-opacity="0.07"/>
+<circle cx="22" cy="20" r="6" fill="#FF5F57"/>
+<circle cx="42" cy="20" r="6" fill="#FEBC2E"/>
+<circle cx="62" cy="20" r="6" fill="#28C840"/>
+<text x="450.0" y="25" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6B7A93">~/code/app</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="15" xml:space="preserve" style="white-space:pre">
+<clipPath id="c0"><rect x="26" y="57" height="26" width="202"><animate attributeName="width" dur="17.0s" repeatCount="indefinite" calcMode="linear" values="0;0;202;202;202" keyTimes="0;0.0235;0.0915;0.9765;1"/></rect></clipPath>
+<text x="28" y="74" clip-path="url(#c0)"><tspan fill="#5EEAD4">$ </tspan><tspan fill="#D8E1EE">wrack run -- claude</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9412;0.9765;1"/></text>
+<text x="28" y="96"><tspan fill="#6B7A93">wrack: saved 20261213-091502-3fa1, running claude</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1118;0.1188;0.9412;0.9765;1"/></text>
+<text x="28" y="118"><tspan fill="#6B7A93">  # the agent installs redis, a global CLI, edits ~/.zshrc, starts a dev server</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1471;0.1541;0.9412;0.9765;1"/></text>
+<text x="28" y="162"><tspan fill="#FFFFFF" font-weight="700">7 added</tspan><tspan fill="#D8E1EE"> since "claude" (38 minutes ago)</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2471;0.2541;0.9412;0.9765;1"/></text>
+<text x="28" y="206"><tspan fill="#FFFFFF" font-weight="700">brew</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2706;0.2776;0.9412;0.9765;1"/></text>
+<text x="28" y="228"><tspan fill="#4ADE80">  + </tspan><tspan fill="#D8E1EE">redis 7.4.2</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2824;0.2894;0.9412;0.9765;1"/></text>
+<text x="28" y="250"><tspan fill="#4ADE80">  + </tspan><tspan fill="#6B7A93">3 dependencies (--all to list)</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2941;0.3012;0.9412;0.9765;1"/></text>
+<text x="28" y="272"><tspan fill="#FFFFFF" font-weight="700">npm</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3059;0.3129;0.9412;0.9765;1"/></text>
+<text x="28" y="294"><tspan fill="#4ADE80">  + </tspan><tspan fill="#D8E1EE">vercel@41.2.0</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3176;0.3247;0.9412;0.9765;1"/></text>
+<text x="28" y="316"><tspan fill="#FFFFFF" font-weight="700">files</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3294;0.3365;0.9412;0.9765;1"/></text>
+<text x="28" y="338"><tspan fill="#D8E1EE">  ~/.zshrc</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3353;0.3424;0.9412;0.9765;1"/></text>
+<text x="28" y="360"><tspan fill="#4ADE80">    + </tspan><tspan fill="#D8E1EE">export OPENAI_API_KEY=sk-p****</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3471;0.3541;0.9412;0.9765;1"/></text>
+<text x="28" y="382"><tspan fill="#FFFFFF" font-weight="700">ports</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3588;0.3659;0.9412;0.9765;1"/></text>
+<text x="28" y="404"><tspan fill="#4ADE80">  + </tspan><tspan fill="#D8E1EE">:3000 node (pid 48211)  </tspan><tspan fill="#FACC15">detached</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3706;0.3776;0.9412;0.9765;1"/></text>
+<text x="28" y="448"><tspan fill="#6B7A93">Undo with: wrack revert claude</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4;0.4071;0.9412;0.9765;1"/></text>
+<clipPath id="c19"><rect x="26" y="475" height="26" width="256"><animate attributeName="width" dur="17.0s" repeatCount="indefinite" calcMode="linear" values="0;0;256;256;256" keyTimes="0;0.4941;0.5815;0.9765;1"/></rect></clipPath>
+<text x="28" y="492" clip-path="url(#c19)"><tspan fill="#5EEAD4">$ </tspan><tspan fill="#D8E1EE">wrack revert claude --yes</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9412;0.9765;1"/></text>
+<text x="28" y="536"><tspan fill="#4ADE80">  ✓ </tspan><tspan fill="#D8E1EE">stop node on :3000</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6118;0.6188;0.9412;0.9765;1"/></text>
+<text x="28" y="558"><tspan fill="#4ADE80">  ✓ </tspan><tspan fill="#D8E1EE">uninstall redis</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6353;0.6424;0.9412;0.9765;1"/></text>
+<text x="28" y="580"><tspan fill="#4ADE80">  ✓ </tspan><tspan fill="#D8E1EE">uninstall vercel</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6588;0.6659;0.9412;0.9765;1"/></text>
+<text x="28" y="602"><tspan fill="#4ADE80">  ✓ </tspan><tspan fill="#D8E1EE">remove 3 dependencies if unused</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6824;0.6894;0.9412;0.9765;1"/></text>
+<text x="28" y="624"><tspan fill="#4ADE80">  ✓ </tspan><tspan fill="#D8E1EE">remove from ~/.zshrc: export OPENAI_API_KEY=sk-p****</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7059;0.7129;0.9412;0.9765;1"/></text>
+<text x="28" y="668"><tspan fill="#FFFFFF" font-weight="700">5 done.</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7412;0.7482;0.9412;0.9765;1"/></text>
+<text x="28" y="690"><tspan fill="#6B7A93">Edited files were backed up and removed files moved under ~/.local/state/wrack</tspan><animate attributeName="opacity" dur="17.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7529;0.76;0.9412;0.9765;1"/></text>
+</g>
+</svg>
