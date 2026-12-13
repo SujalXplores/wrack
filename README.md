@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-14b8a6" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Linux-0A1020" alt="macOS and Linux">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SujalXplores/wrack?color=F2C879" alt="MIT license"></a>
+  <a href="https://github.com/SujalXplores/wrack/stargazers"><img src="https://img.shields.io/github/stars/SujalXplores/wrack?style=flat&color=FF7A66&label=stars" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -218,6 +219,10 @@ wrack is young and built to grow one source at a time. Adding support for a new 
 git clone https://github.com/SujalXplores/wrack && cd wrack
 make test
 ```
+
+## Like it?
+
+If wrack caught something your agent left behind, [give it a star ⭐](https://github.com/SujalXplores/wrack/stargazers). It helps other people find it, and it tells me which direction to keep building in.
 
 ## License
 
