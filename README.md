@@ -5,7 +5,8 @@
 <p align="center">
   <a href="https://github.com/SujalXplores/wrack/actions/workflows/ci.yml"><img src="https://github.com/SujalXplores/wrack/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/SujalXplores/wrack/releases/latest"><img src="https://img.shields.io/github/v/release/SujalXplores/wrack?color=14b8a6&label=release" alt="Latest release"></a>
-  <a href="https://goreportcard.com/report/github.com/SujalXplores/wrack"><img src="https://goreportcard.com/badge/github.com/SujalXplores/wrack" alt="Go Report Card"></a>
+  <a href="https://pkg.go.dev/github.com/SujalXplores/wrack"><img src="https://pkg.go.dev/badge/github.com/SujalXplores/wrack.svg" alt="Go Reference"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/SujalXplores/wrack?color=14b8a6" alt="Go version">
   <img src="https://img.shields.io/badge/dependencies-0-14b8a6" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Linux-0A1020" alt="macOS and Linux">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SujalXplores/wrack?color=F2C879" alt="MIT license"></a>
