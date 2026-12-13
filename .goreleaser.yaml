@@ -29,6 +29,7 @@ checksum:
   name_template: checksums.txt
 
 release:
+  name_template: "wrack {{ .Version }}"
   mode: keep-existing
   replace_existing_artifacts: true
 
