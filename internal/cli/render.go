@@ -1,8 +1,11 @@
 package cli
 
 import (
+	"cmp"
 	"fmt"
 	"io"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -62,6 +65,41 @@ func symbol(p palette, k snapshot.Kind) string {
 	default:
 		return p.yellow("~")
 	}
+}
+
+// reportOrder only affects presentation, not the diff consumed by revert.
+func reportOrder(changes []snapshot.Change) []snapshot.Change {
+	ordered := slices.Clone(changes)
+	slices.SortStableFunc(ordered, func(a, b snapshot.Change) int {
+		if bySource := strings.Compare(a.Source, b.Source); bySource != 0 {
+			return bySource
+		}
+		if a.Source != "ports" {
+			return 0
+		}
+		aPort, aOK := reportPort(a.Key)
+		bPort, bOK := reportPort(b.Key)
+		if aOK != bOK {
+			if aOK {
+				return -1
+			}
+			return 1
+		}
+		if aOK && aPort != bPort {
+			return cmp.Compare(aPort, bPort)
+		}
+		return strings.Compare(a.Key, b.Key)
+	})
+	return ordered
+}
+
+func reportPort(key string) (uint64, bool) {
+	port, ok := strings.CutPrefix(key, "tcp/")
+	if !ok {
+		return 0, false
+	}
+	n, err := strconv.ParseUint(port, 10, 16)
+	return n, err == nil
 }
 
 // renderChanges prints changes grouped by source in the order sources are

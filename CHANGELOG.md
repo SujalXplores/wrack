@@ -4,6 +4,8 @@ All notable changes to wrack are listed here. The format follows [Keep a Changel
 
 ## Unreleased
 
+- Sort TCP port changes numerically in text and JSON reports.
+
 ## 0.1.0 (2026-12-13)
 
 First release.
