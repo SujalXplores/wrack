@@ -40,6 +40,7 @@ Usage:
   wrack list                                   list snapshots
   wrack prune [--keep N]                       delete old snapshots (keeps 20 by default)
   wrack sources                                show what wrack can record on this machine
+  wrack completion bash|zsh|fish               print a shell completion script
   wrack version                                print the version
 
 A snapshot ref is "latest" (the default), a label, an ID or ID prefix, or "now".
@@ -54,16 +55,17 @@ func (a *App) Main(ctx context.Context, args []string) int {
 		return 2
 	}
 	cmds := map[string]func(context.Context, []string) error{
-		"run":     a.cmdRun,
-		"snap":    a.cmdSnap,
-		"report":  a.cmdReport,
-		"diff":    a.cmdReport,
-		"revert":  a.cmdRevert,
-		"sweep":   a.cmdSweep,
-		"list":    a.cmdList,
-		"ls":      a.cmdList,
-		"prune":   a.cmdPrune,
-		"sources": a.cmdSources,
+		"run":        a.cmdRun,
+		"snap":       a.cmdSnap,
+		"report":     a.cmdReport,
+		"diff":       a.cmdReport,
+		"revert":     a.cmdRevert,
+		"sweep":      a.cmdSweep,
+		"list":       a.cmdList,
+		"ls":         a.cmdList,
+		"prune":      a.cmdPrune,
+		"sources":    a.cmdSources,
+		"completion": a.cmdCompletion,
 	}
 	name := args[0]
 	switch name {

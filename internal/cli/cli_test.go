@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os/exec"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -357,5 +358,37 @@ func TestRunWithMissingCommandTakesNoSnapshot(t *testing.T) {
 	}
 	if entries, _ := h.app.store().List(); len(entries) != 0 {
 		t.Errorf("snapshots taken for a command that can't start: %d", len(entries))
+	}
+}
+
+func TestCompletionScriptsKnowEveryFlag(t *testing.T) {
+	h := newHarness(t)
+	flagLine := regexp.MustCompile(`(?m)^\s+-([a-z][a-z-]+)`)
+	for cmd, listed := range commandFlags {
+		h.run(t, cmd, "-h")
+		want := map[string]bool{}
+		for _, f := range listed {
+			want[f] = true
+		}
+		for _, m := range flagLine.FindAllStringSubmatch(h.errOut.String(), -1) {
+			if !want["--"+m[1]] {
+				t.Errorf("%s: flag --%s missing from completions", cmd, m[1])
+			}
+		}
+	}
+	for _, shell := range []string{"bash", "zsh", "fish"} {
+		if code := h.run(t, "completion", shell); code != 0 || !strings.Contains(h.out.String(), "wrack") {
+			t.Errorf("completion %s = %d", shell, code)
+		}
+		if bin, err := exec.LookPath(shell); err == nil && shell != "fish" {
+			cmd := exec.Command(bin, "-n")
+			cmd.Stdin = strings.NewReader(h.out.String())
+			if out, err := cmd.CombinedOutput(); err != nil {
+				t.Errorf("%s script has a syntax error: %v\n%s", shell, err, out)
+			}
+		}
+	}
+	if code := h.run(t, "completion", "powershell"); code != 1 {
+		t.Errorf("unknown shell = %d", code)
 	}
 }
