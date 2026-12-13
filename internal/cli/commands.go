@@ -153,7 +153,7 @@ func (a *App) printReport(w io.Writer, from, to *snapshot.Snapshot, changes []sn
 		span = "between " + a.refName(from) + " and " + a.refName(to)
 	}
 	fmt.Fprintf(w, "%s %s\n\n", p.bold(counts(changes)), span)
-	a.renderChanges(w, changes, o)
+	a.renderChanges(w, reportOrder(changes), o)
 	a.renderSkipped(w, skipped, o)
 	if to.ID == "" {
 		fmt.Fprintf(w, "\n%s\n", p.dim("Undo with: "+revertHint(undoRef)))
@@ -181,7 +181,7 @@ func (a *App) writeJSON(w io.Writer, from, to *snapshot.Snapshot, changes []snap
 	if out.Skipped == nil {
 		out.Skipped = []snapshot.Skipped{}
 	}
-	for _, c := range changes {
+	for _, c := range reportOrder(changes) {
 		jc := jsonChange{Change: c.Kind, Source: c.Source, Key: a.text(c.Key, o), Description: a.describe(c, o)}
 		if c.Before != nil {
 			jc.Before = a.text(c.Before.Value, o)
