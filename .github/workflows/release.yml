@@ -1,8 +1,15 @@
 name: release
 
+# Publishing a GitHub release with a vX.Y.Z tag builds the binaries and
+# attaches them to that release. Rerun from the Actions tab to rebuild.
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build, e.g. v0.1.0
+        required: true
 
 permissions:
   contents: write
@@ -14,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -24,3 +32,4 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: ${{ github.event.release.tag_name || inputs.tag }}

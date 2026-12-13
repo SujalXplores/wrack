@@ -1,0 +1,35 @@
+name: New source
+description: Ask wrack to watch another part of the machine
+labels: [source, enhancement]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or location
+      placeholder: e.g. bun global packages, VS Code extensions, macOS login items
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How agents change it
+      description: A real example of an agent leaving something here helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: read
+    attributes:
+      label: How to list it
+      description: The command that lists current state, ideally with JSON output, and a sample of that output.
+      render: console
+  - type: textarea
+    id: undo
+    attributes:
+      label: How to undo it
+      description: The commands that remove, restore or roll back an item.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to implement this myself (see CONTRIBUTING.md, "Adding a source")

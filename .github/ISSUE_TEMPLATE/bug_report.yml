@@ -1,0 +1,29 @@
+name: Bug report
+description: Something wrack reported or reverted wrongly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Check pasted output for anything private first; wrack masks common secrets but not everything.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and the output you got.
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Paste the output of `wrack version` and `wrack sources`.
+      render: console
+    validations:
+      required: true

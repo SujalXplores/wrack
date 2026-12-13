@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/SujalXplores/wrack/discussions
+    about: Ask how something works or float an idea before opening an issue.
+  - name: Security problem
+    url: https://github.com/SujalXplores/wrack/security
+    about: Report vulnerabilities privately, not in public issues.
