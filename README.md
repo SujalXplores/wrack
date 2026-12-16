@@ -51,6 +51,14 @@ Or do all three around a session with `wrack run -- <your agent>`.
 
 ## Install
 
+**With npm** (macOS and Linux, Node 18+):
+
+```sh
+npm install -g wrack
+# or run it once without installing
+npx wrack --help
+```
+
 **With Go** (1.24+):
 
 ```sh
