@@ -2,9 +2,9 @@ name: release
 
 # Publishing a GitHub release with a vX.Y.Z tag builds the binaries, attaches
 # them to that release, and publishes the same version to npm as `wrack`
-# with provenance. npm uses trusted publishing when it is set up for the
-# package, and falls back to an NPM_TOKEN secret otherwise. Rerun from the
-# Actions tab to rebuild.
+# with provenance through npm trusted publishing (see CONTRIBUTING.md). A
+# version that is already on npm is skipped. Rerun from the Actions tab to
+# rebuild.
 on:
   release:
     types: [published]
@@ -64,7 +64,12 @@ jobs:
         run: |
           test "$(node dist/npm/bin/wrack.js version)" = "wrack ${TAG#v}"
           cd dist/npm && npm pack --dry-run
-      - run: npm publish --provenance --access public
+      - name: check whether this version is already on npm
+        id: npm
+        run: |
+          if [ -n "$(npm view "wrack@${TAG#v}" version 2> /dev/null)" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.npm.outputs.published != 'true'
+        run: npm publish --provenance --access public
         working-directory: dist/npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

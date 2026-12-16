@@ -90,9 +90,8 @@ To check the npm package locally, run `make npm` and look in `dist/npm`.
 
 ### npm publishing setup (once)
 
-The release workflow publishes with npm trusted publishing, so no npm token is stored in the repo. npm only lets you add a trusted publisher to a package that already exists, so the very first release uses a short-lived token:
+The release workflow publishes with npm trusted publishing, so no npm token is stored anywhere. npm only lets you add a trusted publisher to a package that already exists, and it is removing direct publishing with granular tokens in January 2027, so publish the first version from your own machine:
 
-1. On npmjs.com, create a granular access token with read and write access to all packages, a 7 day expiry, and "Bypass two-factor authentication" ticked. Add it to this repo as an Actions secret named `NPM_TOKEN`.
-2. Publish the first release as described above.
-3. Delete the `NPM_TOKEN` secret and revoke the token.
-4. On the day of the next release, before publishing it, open the `wrack` package on npmjs.com, then Settings, Trusted publishing, GitHub Actions. Enter `SujalXplores`, `wrack` and `release.yml`, leave the environment empty, and allow `npm publish`. npm drops a trusted publisher that hasn't published within 2 days, so add it close to the release.
+1. On the release commit, run `npm login`, then `make npm NPM_VERSION=0.1.1` (the version you are releasing) and `npm publish dist/npm`. npm asks for your two-factor code.
+2. Publish the GitHub release for that version as usual. The workflow still attaches the binaries, sees that version is already on npm and skips publishing it.
+3. On the day of the next release, before publishing it, open the `wrack` package on npmjs.com, then Settings, Trusted publishing, GitHub Actions. Enter `SujalXplores`, `wrack` and `release.yml`, leave the environment empty, and allow `npm publish`. npm drops a trusted publisher that hasn't published within 2 days, so add it close to the release.
