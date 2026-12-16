@@ -1,0 +1,47 @@
+{
+  "name": "wrack",
+  "version": "0.0.0",
+  "description": "See what your AI coding agent left on your machine, then put it back with one command.",
+  "homepage": "https://github.com/SujalXplores/wrack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SujalXplores/wrack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SujalXplores/wrack/issues"
+  },
+  "bin": {
+    "wrack": "bin/wrack.js"
+  },
+  "files": [
+    "bin",
+    "vendor",
+    "README.md",
+    "LICENSE"
+  ],
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "snapshot",
+    "undo",
+    "revert",
+    "dotfiles",
+    "homebrew",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Sujal"
+}

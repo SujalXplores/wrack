@@ -4,6 +4,7 @@ All notable changes to wrack are listed here. The format follows [Keep a Changel
 
 ## Unreleased
 
+- Published on npm: `npm install -g wrack` or `npx wrack`. The package ships the prebuilt binaries for macOS and Linux on amd64 and arm64.
 - Sort TCP port changes numerically in text and JSON reports ([#8](https://github.com/SujalXplores/wrack/pull/8), thanks [@AyushPaul26](https://github.com/AyushPaul26)).
 
 ## 0.1.0 (2026-12-13)

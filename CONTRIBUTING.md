@@ -84,4 +84,15 @@ Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 1. Move the "Unreleased" notes in `CHANGELOG.md` under a new version heading.
 2. Publish a GitHub release with a tag like `v0.2.0` and the changelog notes. Click "Generate release notes" too, so new contributors are listed and thanked.
-3. The release workflow builds the binaries and attaches them to that release.
+3. The release workflow builds the binaries, attaches them to that release, and publishes the same version to npm as `wrack`.
+
+To check the npm package locally, run `make npm` and look in `dist/npm`.
+
+### npm publishing setup (once)
+
+The release workflow publishes with npm trusted publishing, so no npm token is stored in the repo. npm only lets you add a trusted publisher to a package that already exists, so the very first release uses a short-lived token:
+
+1. On npmjs.com, create a granular access token with read and write access to all packages, a 7 day expiry, and "Bypass two-factor authentication" ticked. Add it to this repo as an Actions secret named `NPM_TOKEN`.
+2. Publish the first release as described above.
+3. On npmjs.com, open the `wrack` package, then Settings, Trusted publishing, GitHub Actions. Enter `SujalXplores`, `wrack` and `release.yml`, leave the environment empty, and allow `npm publish`.
+4. Delete the `NPM_TOKEN` secret and revoke the token. Later releases publish through trusted publishing.

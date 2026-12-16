@@ -38,3 +38,8 @@ jobs:
           ./wrack report ci --exit-code && exit 1 || test $? -eq 3
           ./wrack revert ci --only files --yes
           ./wrack report ci --only files --exit-code
+      - name: npm package
+        run: |
+          make npm NPM_VERSION=0.0.0-ci
+          test "$(node dist/npm/bin/wrack.js version)" = "wrack 0.0.0-ci"
+          cd dist/npm && npm pack --dry-run
