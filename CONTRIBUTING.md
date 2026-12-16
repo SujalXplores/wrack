@@ -94,5 +94,5 @@ The release workflow publishes with npm trusted publishing, so no npm token is s
 
 1. On npmjs.com, create a granular access token with read and write access to all packages, a 7 day expiry, and "Bypass two-factor authentication" ticked. Add it to this repo as an Actions secret named `NPM_TOKEN`.
 2. Publish the first release as described above.
-3. On npmjs.com, open the `wrack` package, then Settings, Trusted publishing, GitHub Actions. Enter `SujalXplores`, `wrack` and `release.yml`, leave the environment empty, and allow `npm publish`.
-4. Delete the `NPM_TOKEN` secret and revoke the token. Later releases publish through trusted publishing.
+3. Delete the `NPM_TOKEN` secret and revoke the token.
+4. On the day of the next release, before publishing it, open the `wrack` package on npmjs.com, then Settings, Trusted publishing, GitHub Actions. Enter `SujalXplores`, `wrack` and `release.yml`, leave the environment empty, and allow `npm publish`. npm drops a trusted publisher that hasn't published within 2 days, so add it close to the release.
