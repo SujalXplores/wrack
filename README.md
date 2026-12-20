@@ -113,7 +113,7 @@ A snapshot ref is `latest` (the default), a label, an ID, a unique ID prefix, or
 | Source | What's recorded | How it's undone |
 |---|---|---|
 | **brew** | formulae, casks, taps | `brew uninstall`, `brew untap`, reinstall. Dependencies that arrived in the same window are removed only if nothing else uses them. |
-| **npm**, **pnpm** | global packages and versions | uninstall, reinstall, or go back to the old version |
+| **npm**, **pnpm**, **bun** | global packages and versions | uninstall, reinstall, or go back to the old version |
 | **pipx**, **uv**, **cargo** | installed tools and versions | uninstall, or reinstall at the old version |
 | **bin** | `~/.local/bin`, `~/bin`, Go's bin dir | move new binaries to wrack's trash |
 | **launchd** <sub>macOS</sub> | `~/Library/LaunchAgents` and whether each is loaded | `brew services stop` for Homebrew services, otherwise `launchctl bootout`. Edited or deleted plists are restored. |

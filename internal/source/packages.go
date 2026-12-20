@@ -77,6 +77,54 @@ func (j JSPackages) Undo(env *Env, c snapshot.Change) *Action {
 	)
 }
 
+// Bun has no JSON mode for `bun pm ls` (checked on 1.4.5: --json is rejected
+// for ls), so its tree output is parsed like UniGetUI and other tools do.
+type Bun struct{}
+
+func (Bun) Name() string { return "bun" }
+
+func (Bun) Available(env *Env) error { return needBinary(env, "bun") }
+
+func (Bun) Collect(ctx context.Context, env *Env) ([]snapshot.Item, error) {
+	out, err := env.run(ctx, "bun", "pm", "ls", "-g")
+	if err != nil {
+		return nil, err
+	}
+	return parseBun(out), nil
+}
+
+func parseBun(out []byte) []snapshot.Item {
+	var items []snapshot.Item
+	for _, l := range lines(out) {
+		trimmed := strings.TrimSpace(l)
+		if !strings.HasPrefix(trimmed, "├") && !strings.HasPrefix(trimmed, "└") {
+			continue
+		}
+		i := strings.Index(trimmed, "──")
+		if i < 0 {
+			continue
+		}
+		entry := strings.TrimSpace(trimmed[i+len("──"):])
+		// Last @ splits name and version, so scoped names (@scope/name@1.0.0) work.
+		at := strings.LastIndex(entry, "@")
+		if at <= 0 || at == len(entry)-1 {
+			continue
+		}
+		items = append(items, snapshot.Item{Key: entry[:at], Value: entry[at+1:]})
+	}
+	sortItems(items)
+	return items
+}
+
+func (Bun) Describe(_ *Env, it snapshot.Item) string { return pkgLabel(it, "@") }
+
+func (Bun) Undo(env *Env, c snapshot.Change) *Action {
+	return packageUndo(env, "bun", c,
+		func(name string) []string { return []string{"remove", "-g", name} },
+		func(name, version string) []string { return []string{"add", "-g", name + "@" + version} },
+	)
+}
+
 type Pipx struct{}
 
 func (Pipx) Name() string { return "pipx" }

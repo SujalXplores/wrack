@@ -185,6 +185,7 @@ func All() []Source {
 		Brew{},
 		JSPackages{Tool: "npm"},
 		JSPackages{Tool: "pnpm"},
+		Bun{},
 		Pipx{},
 		UVTools{},
 		Cargo{},

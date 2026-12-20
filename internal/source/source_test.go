@@ -140,6 +140,49 @@ func TestPackageUndoCommands(t *testing.T) {
 	check(Cargo{}.Undo(env, removed("cargo", "ripgrep", snapshot.Item{Value: "14.1.0"})), "cargo install ripgrep --version 14.1.0 --locked")
 }
 
+func TestBunParseRealOutputAndUndo(t *testing.T) {
+	// Real output from Bun 1.4.5, in a temp HOME after:
+	// bun add -g is-number@7.0.0, bun add -g picocolors@1.1.1 and
+	// bun add -g @types/is-number@7.0.3. Bun 1.4.5 rejects --json for
+	// `bun pm ls`, so the tree output is the read state.
+	out := "/tmp/bunhome1/.bun/install/global node_modules (3 installed)\n" +
+		"├── @types/is-number@7.0.3\n" +
+		"├── is-number@7.0.0\n" +
+		"└── picocolors@1.1.1\n"
+	want := []string{"@types/is-number=7.0.3", "is-number=7.0.0", "picocolors=1.1.1"}
+	if got := keys(parseBun([]byte(out))); !reflect.DeepEqual(got, want) {
+		t.Fatalf("parseBun: got %v, want %v", got, want)
+	}
+	// Real empty output from Bun 1.4.5 before any global install.
+	empty := "/home/user/.bun/install/global node_modules (0 installed)\n"
+	if got := parseBun([]byte(empty)); len(got) != 0 {
+		t.Fatalf("empty: got %v, want no items", got)
+	}
+
+	f := newFake().on("bun pm ls -g", out)
+	env := testEnv(t, f, "linux")
+	items, err := Bun{}.Collect(context.Background(), env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := keys(items); !reflect.DeepEqual(got, want) {
+		t.Fatalf("collect: got %v, want %v", got, want)
+	}
+	if got := (Bun{}).Describe(env, items[1]); got != "is-number@7.0.0" {
+		t.Errorf("describe: got %q", got)
+	}
+	check := func(a *Action, want string) {
+		t.Helper()
+		if a == nil || a.Command != want {
+			t.Errorf("got %+v, want %q", a, want)
+		}
+	}
+	check(Bun{}.Undo(env, added("bun", "is-number", snapshot.Item{Value: "7.0.0"})), "bun remove -g is-number")
+	check(Bun{}.Undo(env, removed("bun", "@types/is-number", snapshot.Item{Value: "7.0.3"})), "bun add -g @types/is-number@7.0.3")
+	ch := diffOf(t, "bun", []snapshot.Item{{Key: "picocolors", Value: "1.1.1"}}, []snapshot.Item{{Key: "picocolors", Value: "1.0.0"}})
+	check(Bun{}.Undo(env, ch[0]), "bun add -g picocolors@1.1.1")
+}
+
 func TestParsePipxUVCargo(t *testing.T) {
 	pipx := `{"pipx_spec_version":"0.1","venvs":{"black":{"metadata":{"main_package":{"package":"black","package_version":"24.10.0"}}}}}`
 	got, err := parsePipx([]byte(pipx))

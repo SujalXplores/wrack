@@ -4,6 +4,8 @@ All notable changes to wrack are listed here. The format follows [Keep a Changel
 
 ## Unreleased
 
+- Bun global packages are now watched like npm and pnpm, with revert via `bun remove -g` and `bun add -g`.
+
 ## 0.1.0 (2026-12-13)
 
 First release.
